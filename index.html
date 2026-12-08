@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Todo List</h1>
+      <p id="task-summary" class="task-summary" aria-live="polite">0 items left</p>
+    </header>
+
+    <form id="todo-form" class="todo-form" autocomplete="off">
+      <label for="todo-input" class="sr-only">New task</label>
+      <input
+        id="todo-input"
+        type="text"
+        placeholder="What needs to be done?"
+        maxlength="200"
+        required
+      />
+      <button type="submit" class="btn-add">Add</button>
+    </form>
+
+    <section class="controls" aria-label="Task filters">
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="active">Active</button>
+        <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+      <button type="button" id="clear-completed" class="btn-clear" hidden>
+        Clear completed
+      </button>
+    </section>
+
+    <ul id="todo-list" class="todo-list" aria-label="Tasks"></ul>
+    <p id="empty-state" class="empty-state">No tasks yet. Add one above!</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
